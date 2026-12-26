@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Sinh học 12 - HK1 | TLT12</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+    .brand span { color: var(--text); font-weight: 600; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .score-badge {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+    .intro-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .intro-card h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    .intro-card p { color: var(--muted); font-size: 0.95rem; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 12px; }
+    .q-num { color: var(--primary); margin-right: 4px; }
+
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { background: #f1f5f9; }
+    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 600; }
+    .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px dashed var(--border);
+    }
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1; font-size: 0.95rem; }
+    .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .tf-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .tf-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .tf-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .short-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .short-input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 180px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .feedback { font-size: 0.9rem; font-weight: 600; margin-top: 6px; }
+    .feedback.ok { color: var(--success); }
+    .feedback.no { color: var(--danger); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">TLT12 <span>| Ôn tập Sinh học 12</span></div>
+      <div class="header-actions">
+        <div class="score-badge" id="scoreBadge">Điểm đúng: 0</div>
+        <button class="btn btn-outline" onclick="resetProgress()">Làm lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro-card">
+      <h1>Đề cương ôn tập HK1 – Sinh học 12 (2026–2027)</h1>
+      <p>Hỗ trợ PC & Điện thoại • Tiến độ làm bài được tự động lưu trên thiết bị của bạn.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('p1', this)">Phần I: Trắc nghiệm (ABCD)</button>
+      <button class="tab-btn" onclick="switchTab('p2', this)">Phần II: Đúng / Sai</button>
+      <button class="tab-btn" onclick="switchTab('p3', this)">Phần III: Trả lời ngắn</button>
+    </div>
+
+    <div id="p1" class="section active"></div>
+    <div id="p2" class="section"></div>
+    <div id="p3" class="section"></div>
+
+    <footer>Tài liệu học tập TLT12 — Tiến độ lưu tự động bằng LocalStorage</footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'tlt12_sinh12_hk1_2026_2027';
+
+    const part1 = [
+      { id: '1_1', q: 'Câu 1: Ở cà độc dược 2n = 24. Số dạng đột biến thể ba được phát hiện ở loài này là', opts: ['A. 12.', 'B. 24.', 'C. 25.', 'D. 23.'], ans: 0 },
+      { id: '1_5a', q: 'Câu 5 (hình): Có bao nhiêu kết luận đúng về trường hợp trao đổi chéo không cân trên sơ đồ?', opts: ['A. 4', 'B. 2', 'C. 3', 'D. 5'], ans: 0 },
+      { id: '1_2', q: 'Câu 2: Trình tự các bước thí nghiệm trong nghiên cứu của Mendel là:', opts: ['A. 6 → 3 → 1 → 4 → 2 → 5.', 'B. 6 → 1 → 2 → 3 → 4 → 5.', 'C. 6 → 3 → 2 → 4 → 1 → 5.', 'D. 6 → 1 → 2 → 4 → 3 → 5.'], ans: 0 },
+      { id: '1_3', q: 'Câu 3: Cơ thể có kiểu gene nào sau đây được gọi là thể đồng hợp tử về cả hai cặp gene đang xét?', opts: ['A. AAbb', 'B. AABb', 'C. AaBB', 'D. AaBb'], ans: 0 },
+      { id: '1_4', q: 'Câu 4: Theo lí thuyết, cơ thể có kiểu gene aaBb giảm phân bình thường tạo ra giao tử ab chiếm tỉ lệ', opts: ['A. 12,5%.', 'B. 25%.', 'C. 75%.', 'D. 50%.'], ans: 3 },
+      { id: '1_5b', q: 'Câu 5: Tương tác gene màu hoa (A-B- đỏ, còn lại trắng). Cơ thể có kiểu gene nào dưới đây cho kiểu hình hoa trắng?', opts: ['A. AABb', 'B. AaBB', 'C. aaBB', 'D. AaBb'], ans: 2 },
+      { id: '1_6', q: 'Câu 6: Nếu cho các cá thể F1 (thân cao, hoa đỏ dị hợp 2 cặp) lai phân tích, loại kiểu hình thân cao, hoa đỏ ở đời con chiếm tỉ lệ', opts: ['A. 37,5%.', 'B. 25%.', 'C. 12,5%.', 'D. 50%.'], ans: 1 },
+      { id: '1_7', q: 'Câu 7: Nhờ vào đâu hoa phù dung (Hibiscus mutabilis) có khả năng chuyển màu độc đáo từ sáng đến tối?', opts: ['A. Do thời gian trong ngày đã gây ra sự thay đổi màu sắc.', 'B. Sự tương tác giữa kiểu gene của hoa với môi trường.', 'C. Kiểu gene của hoa đã quy định nên sự chuyển màu.', 'D. Do sự thay đổi nhiệt độ trong một ngày gây ra sự chuyển màu.'], ans: 1 },
+      { id: '1_8', q: 'Câu 8: Trong nông nghiệp, cây bất thụ đực được sử dụng để làm gì?', opts: ['A. Tăng cường sức khỏe của cây', 'B. Giảm khâu khử đực trên cây giống', 'C. Tạo ra các loại cây trồng mới', 'D. Tăng cường khả năng kháng sâu bệnh'], ans: 1 },
+      { id: '1_10', q: 'Câu 10: Mã di truyền bộ ba với bốn loại nucleotide A, U, G, C có tất cả bao nhiêu bộ ba khác nhau?', opts: ['A. 32', 'B. 64', 'C. 81', 'D. 16'], ans: 1 },
+      { id: '1_11', q: 'Câu 11: Khi không có lactose, protein ức chế operon lac thường gây tác động nào?', opts: ['A. Tạo thêm lactose từ phân tử RNA tự do', 'B. Ngăn phiên mã khi bám vào vùng vận hành', 'C. Tăng tốc dịch mã protein của cả ba gene', 'D. Cắt bỏ các gene cấu trúc khỏi DNA vi khuẩn'], ans: 1 },
+      { id: '1_12', q: 'Câu 12: Xét 2 cặp gen cùng nằm trên 1 cặp NST, không có đột biến. Cách viết kiểu gen nào sau đây là đúng?', opts: ['A. AB/ab.', 'B. AaBb.', 'C. AABB.', 'D. aabb.'], ans: 0 },
+      { id: '1_14', q: 'Câu 14: Một cơ thể có kiểu gene AB/ab giảm phân bình thường và không có trao đổi chéo. Tỉ lệ giao tử AB được tạo ra là bao nhiêu?', opts: ['A. 50%.', 'B. 25%.', 'C. 100%.', 'D. 75%.'], ans: 0 },
+      { id: '1_15', q: 'Câu 15: Nếu các gene liên kết, trội hoàn toàn thì phép lai cho tỉ lệ kiểu hình 3 : 1 là', opts: ['A. AB/ab × AB/ab', 'B. AB/ab × ab/ab', 'C. AB/ab × Ab/aB', 'D. AB/AB × ab/ab'], ans: 0 },
+      { id: '1_16', q: 'Câu 16: Phép lai AaBb × AaBb (A trội không hoàn toàn tạo Aa hồng; B trội hoàn toàn thân cao) cho cây hoa hồng, thân cao chiếm tỉ lệ', opts: ['A. 1/4', 'B. 3/16', 'C. 3/8', 'D. 9/16'], ans: 2 },
+      { id: '1_17', q: 'Câu 17: Tính trạng di truyền liên kết giới tính do các gene nằm ở vị trí nào sau đây quy định?', opts: ['A. Phân tử DNA trong ti thể.', 'B. Nhiễm sắc thể giới tính.', 'C. DNA trong lục lạp.', 'D. Nhiễm sắc thể thường.'], ans: 1 },
+      { id: '1_18', q: 'Câu 18: Tần số hoán vị gene giữa hai gene trên cùng một NST không vượt quá 50% vì', opts: ['A. trao đổi chéo chỉ xảy ra giữa 2 trong 4 chromatid khác nguồn gốc ở cặp tương đồng.', 'B. sự tiếp hợp của NST chỉ diễn ra ở một nửa số tế bào tham gia giảm phân.', 'C. các gene nằm càng xa nhau trên NST thì lực liên kết càng tăng lên tối đa.', 'D. hoán vị gene chỉ xuất hiện ở một giới tính của loài nên làm giảm một nửa giao tử.'], ans: 0 },
+      { id: '1_19', q: 'Câu 19: Ở người, hội chứng tiếng mèo kêu là do', opts: ['A. chỉ có một NST giới tính X', 'B. có ba NST số 21', 'C. mất một đoạn trên NST số 5', 'D. lặp một đoạn trên NST số 5'], ans: 2 },
+      { id: '1_20', q: 'Câu 20: Cơ thể Aa giảm phân; một số tế bào không phân li trong giảm phân I, GP II bình thường; tế bào khác bình thường. Các loại giao tử tạo ra là', opts: ['A. A, a, AA và aa', 'B. AA, aa và O', 'C. A, a, Aa và O', 'D. A, a và Aa'], ans: 2 },
+      { id: '1_21', q: 'Câu 21: Mục đích chính của việc sàng lọc trước sinh là', opts: ['A. lựa chọn giới tính thai nhi', 'B. chữa khỏi hoàn toàn mọi bệnh di truyền trong bụng mẹ', 'C. thay đổi kiểu gene thai nhi thành bình thường', 'D. phát hiện sớm thai nhi mắc bệnh, tật di truyền để có hướng xử lí và chăm sóc phù hợp'], ans: 3 },
+      { id: '1_22', q: 'Câu 22: Nên chọn tế bào đang ở kì nào của nguyên phân để đếm số lượng và quan sát hình thái NST rõ nhất?', opts: ['A. Kì trung gian', 'B. Kì giữa', 'C. Kì đầu', 'D. Kì cuối'], ans: 1 },
+      { id: '1_23', q: 'Câu 23: Lấy cây F1-N (mẹ mẫn cảm × bố kháng) làm mẹ, thụ phấn bằng hạt phấn F1-T. Đời con có kiểu hình là', opts: ['A. 3 kháng : 1 mẫn cảm', 'B. 100% cây mẫn cảm với atrazine', 'C. 1 kháng : 1 mẫn cảm', 'D. 100% cây kháng atrazine'], ans: 1 },
+      { id: '1_24', q: 'Câu 24: Bệnh mù màu (m) trên NST X. Cặp bố mẹ nào sinh con trai mù màu với xác suất 25%?', opts: ['A. XMXm × XmY.', 'B. XMXM × XMY', 'C. XmXm × XMY.', 'D. XmXm × XmY'], ans: 0 },
+      { id: '1_25', q: 'Câu 25: Cơ thể AB/ab (f = 20%) giảm phân cho giao tử nào sau đây?', opts: ['A. AB = ab = 40%.', 'B. aB = Ab = 20%.', 'C. Ab = aB = 40%.', 'D. Ab = aB = 10%.'], ans: 3 },
+      { id: '1_26', q: 'Câu 26: Hiện tượng nào xảy ra với tần số hoán vị là 50% ở cơ thể Ab/aB?', opts: ['A. 100% số tế bào tham gia giảm phân có hoán vị gene giữa 2 locus.', 'B. 50% số tế bào tham gia giảm phân có tiếp hợp giữa 2 trong 4 chromatid.', 'C. 100% các cặp NST kép tương đồng phân ly không bình thường ở kì sau GP I.', 'D. Ở kì sau GP II, một nửa số tế bào con không phân ly NST.'], ans: 0 },
+      { id: '1_27', q: 'Câu 27: Nội dung cốt lõi của khái niệm di truyền mức phản ứng là gì?', opts: ['A. Cùng kiểu gene chỉ tạo một kiểu hình bất biến', 'B. Di truyền khả năng đáp ứng môi trường', 'C. Con cháu luôn đạt đúng một chiều cao', 'D. Môi trường tự tạo mọi allele mới cho con'], ans: 1 },
+      { id: '1_28', q: 'Câu 28: Thể đột biến là cá thể mang', opts: ['A. gene đột biến nhưng chưa biểu hiện ra kiểu hình.', 'B. allele mới được tạo ra từ quá trình đột biến.', 'C. tần số allele đột biến cao trong quần thể.', 'D. đột biến đã được biểu hiện ra kiểu hình.'], ans: 3 },
+      { id: '1_29', q: 'Câu 29: Ý kiến phản biện khoa học nhất với nhận định "Thực phẩm biến đổi gene đều độc hại"?', opts: ['A. Mỗi loại thực phẩm biến đổi gene cần được đánh giá an toàn riêng dựa trên bằng chứng thực nghiệm.', 'B. Công nghệ chuyển gene loại bỏ hoàn toàn gen gây dị ứng.', 'C. Các gene lạ sẽ tự biến mất trong quá trình chế biến.', 'D. Sinh vật biến đổi gene không làm thay đổi vật chất di truyền.'], ans: 0 },
+      { id: '1_30', q: 'Câu 30: Đặc điểm đặc trưng của kiểu tương tác cộng gộp là', opts: ['A. Các gene không allele cùng chi phối một tính trạng theo kiểu mỗi allele trội làm tăng mức độ biểu hiện.', 'B. Các allele của cùng một gene biểu hiện đồng thời ở thể dị hợp.', 'C. Sản phẩm của một gene làm át chế toàn bộ gene khác.', 'D. Phối hợp tạo kiểu hình mới khi thiếu hoàn toàn allele lặn.'], ans: 0 },
+      { id: '1_31', q: 'Câu 31: Morgan chọn ruồi giấm làm đối tượng nghiên cứu vì', opts: ['A. tự thụ phấn nghiêm ngặt', 'B. không có NST giới tính', 'C. dễ nuôi, vòng đời ngắn, đẻ nhiều và có bộ NST ít (2n = 8)', 'D. vòng đời dài, đẻ ít'], ans: 2 },
+      { id: '1_32', q: 'Câu 32: Đặc điểm di truyền của gene lặn nằm trên NST X (không có allele trên Y) là', opts: ['A. biểu hiện ở giới XY nhiều hơn giới XX và có hiện tượng di truyền chéo', 'B. chỉ biểu hiện ở giới XY và truyền thẳng từ bố cho con trai', 'C. biểu hiện như nhau ở hai giới', 'D. chỉ được truyền theo dòng mẹ'], ans: 0 },
+      { id: '1_33', q: 'Câu 33: Cho F1 (thân cao, hoa đỏ dị hợp 2 cặp) lai phân tích, tỉ lệ thân cao, hoa đỏ ở đời con là', opts: ['A. 37,5%.', 'B. 25%.', 'C. 12,5%.', 'D. 50%.'], ans: 1 },
+      { id: '1_34', q: 'Câu 34: Ruồi giấm XWXw × XwY cho đời con có ruồi cái mắt trắng chiếm tỉ lệ', opts: ['A. 1/4', 'B. 1/2', 'C. 0', 'D. 1/8'], ans: 0 },
+      { id: '1_35', q: 'Câu 35: Loài 2n = 23 (đề gốc). Kì sau nguyên phân của thể đột biến đếm được 48 NST đơn. Thể đột biến là', opts: ['A. thể ba', 'B. thể bốn', 'C. thể một', 'D. thể tứ bội'], ans: 1 }
+    ];
+
+    const part2 = [
+      { id: '2_1', q: 'Câu 1: Cơ chế điều hòa biểu hiện gene của operon Lac khi môi trường có lactose.', items: [
+        { k: 'a', t: 'A. Gen điều hòa lac I không thuộc operon lac.', ans: true },
+        { k: 'b', t: 'B. Khi có lactose thì protein ức chế không bám vào vùng khởi động nên phiên mã, dịch mã diễn ra.', ans: false },
+        { k: 'c', t: 'C. Các gen lacZ, lacY, lacA có số lần nhân đôi khác nhau và phiên mã bằng nhau.', ans: false },
+        { k: 'd', t: 'D. Đột biến mất chức năng vùng promoter có thể làm lacZ, lacY, lacA không hoạt động dù có lactose.', ans: true }
+      ]},
+      { id: '2_2', q: 'Câu 2: Gene R tạo protein ức chế bám operator ngăn phiên mã S1, S2, S3.', items: [
+        { k: 'a', t: 'a) Protein ức chế bám operator làm tăng phiên mã S1.', ans: false },
+        { k: 'b', t: 'b) Chất cảm ứng có thể giúp các gene S biểu hiện trở lại.', ans: true },
+        { k: 'c', t: 'c) S1, S2, S3 chính là các phân tử protein ức chế.', ans: false },
+        { k: 'd', t: 'd) R là gene điều hòa trong mô hình.', ans: true }
+      ]},
+      { id: '2_3', q: 'Câu 3: Operon Lac ở vi khuẩn E. coli.', items: [
+        { k: 'a', t: 'A. Gene điều hòa (R) không nằm trong thành phần của operon Lac.', ans: true },
+        { k: 'b', t: 'B. Khi môi trường không có lactose thì gene điều hòa (R) vẫn có thể phiên mã.', ans: true },
+        { k: 'c', t: 'C. Nếu gene cấu trúc A và Z đều phiên mã 1 lần thì Y phiên mã 2 lần.', ans: false },
+        { k: 'd', t: 'D. Trên mRNA 2 chỉ chứa một codon mở đầu và một codon kết thúc dịch mã.', ans: false }
+      ]},
+      { id: '2_4', q: 'Câu 4: Đoạn NST ABCDEFGHI trở thành ADEFGHI.', items: [
+        { k: 'a', t: 'a) NST này có thể đã xảy ra chuyển đoạn với một NST không tương đồng khác.', ans: true },
+        { k: 'b', t: 'b) Nếu đây là mất đoạn, chiếc NST tương đồng với NST này đã bị lặp đoạn.', ans: false },
+        { k: 'c', t: 'c) Hàm lượng protein do gen B và C quy định có thể bị giảm.', ans: true },
+        { k: 'd', t: 'd) Nếu gen B, C là gen gây hại, đột biến này có lợi cho thể đột biến.', ans: true }
+      ]},
+      { id: '2_5', q: 'Câu 5: Đậu thơm (A_B_ tím; còn lại trắng). Cho AaBb tự thụ phấn.', items: [
+        { k: 'a', t: 'a) Kiểu hình tím cần ít nhất một allele trội ở mỗi locus.', ans: true },
+        { k: 'b', t: 'b) Kiểu gene Aabb có hoa tím vì mang A.', ans: false },
+        { k: 'c', t: 'c) Tỉ lệ lí thuyết hoa tím là 9/16.', ans: true },
+        { k: 'd', t: 'd) Tỉ lệ hoa trắng lí thuyết là 1/16.', ans: false }
+      ]},
+      { id: '2_6', q: 'Câu 6: Khi nói về tương tác gene:', items: [
+        { k: 'a', t: 'a. Thực chất là sự tác động giữa sản phẩm của các gene trong quá trình hình thành kiểu hình.', ans: true },
+        { k: 'b', t: 'b. Chỉ có tương tác giữa các gene cùng allele; các gene không allele không tương tác.', ans: false },
+        { k: 'c', t: 'c. Tương tác bổ sung chỉ xảy ra giữa 2 gene không allele.', ans: false },
+        { k: 'd', t: 'd. Màu da người do ít nhất 3 gene tương tác cộng gộp.', ans: true }
+      ]},
+      { id: '2_7', q: 'Câu 7: Lai phân tích thu được 40 cao tròn : 160 cao dài : 160 thấp tròn : 40 thấp dài.', items: [
+        { k: 'a', t: 'a) Hai gene cùng nằm trên một NST.', ans: true },
+        { k: 'b', t: 'b) Kết quả nghiệm đúng quy luật phân li độc lập.', ans: false },
+        { k: 'c', t: 'c) Cây P có kiểu gene Ab/aB.', ans: true },
+        { k: 'd', t: 'd) Tần số hoán vị gene là 30%.', ans: false }
+      ]},
+      { id: '2_8', q: 'Câu 8: Ruồi giấm ♀BV/bv × ♂BV/bv (f = 20 cM).', items: [
+        { k: 'a', t: 'a. Cá thể đực ở P chỉ hình thành 2 loại giao tử BV và bv.', ans: true },
+        { k: 'b', t: 'b. Ở P, tỉ lệ giao tử cái BV là 20%.', ans: false },
+        { k: 'c', t: 'c. Ở F1, tỉ lệ cá thể thân đen, cánh cụt là 20%.', ans: false },
+        { k: 'd', t: 'd. Ở F1, tỉ lệ cá thể thân xám, cánh dài dị hợp về 2 gene là 40%.', ans: false }
+      ]},
+      { id: '2_9', q: 'Câu 9: NST bình thường ABCDE•FGH. (1) ABCE•FGH; (2) ABCBCDE•FGH; (3) ADCBE•FGH; (4) ABCDE•FGHMN.', items: [
+        { k: 'a', t: 'a) NST (1) là kết quả đột biến mất đoạn.', ans: true },
+        { k: 'b', t: 'b) NST (2) là lặp đoạn, tăng số lượng gene trên NST.', ans: true },
+        { k: 'c', t: 'c) NST (3) là đảo đoạn có chứa tâm động.', ans: false },
+        { k: 'd', t: 'd) NST (4) là chuyển đoạn giữa hai NST không tương đồng.', ans: true }
+      ]},
+      { id: '2_10', q: 'Câu 10: Loài thực vật có 2n = 14 (7 cặp NST).', items: [
+        { k: 'a', t: 'a) Cá thể 1 là thể ba kép (2n+1+1).', ans: true },
+        { k: 'b', t: 'b) Cá thể 2 là thể một (2n-1).', ans: true },
+        { k: 'c', t: 'c) Cá thể 3 là thể lưỡng bội bình thường (2n).', ans: true },
+        { k: 'd', t: 'd) Cá thể 4 là thể tam bội (3n).', ans: true }
+      ]},
+      { id: '2_11', q: 'Câu 11: Quan sát hai tế bào 1 và 2 đang phân bào.', items: [
+        { k: 'a', t: 'a. Hai tế bào đều đang ở kì sau của nguyên phân.', ans: false },
+        { k: 'b', t: 'b. Kết thúc phân bào: TB 1 tạo 2 TB lưỡng bội, TB 2 tạo 2 TB đơn bội.', ans: false },
+        { k: 'c', t: 'c. Bộ NST TB 1 là 2n = 8, TB 2 là 2n = 4.', ans: false },
+        { k: 'd', t: 'd. TB 1 đang ở kì sau GP II, TB 2 đang ở kì sau nguyên phân.', ans: true }
+      ]}
+    ];
+
+    const part3 = [
+      { id: '3_1', q: 'Câu 1: Thể song nhị bội từ 2n = 24 và 2n = 26 gồm bao nhiêu cặp tương đồng?', ans: '25' },
+      { id: '3_2', q: 'Câu 2: Giao tử của thể song nhị bội từ 2n = 16 và 2n = 18 có số lượng NST là bao nhiêu?', ans: '17' },
+      { id: '3_3', q: 'Câu 3: Có tổng cộng bao nhiêu bộ ba (codon) khác nhau?', ans: '64' },
+      { id: '3_4', q: 'Câu 4: Dd × Dd thu được 100 cây con. Số cây hoa hồng (Dd) là bao nhiêu?', ans: '50' },
+      { id: '3_5', q: 'Câu 5: AB/ab tự thụ phấn (f = 20% hai giới). Thân thấp, quả dài (%) là bao nhiêu?', ans: '16' },
+      { id: '3_6', q: 'Câu 6: AB/ab tự thụ phấn (f = 8% hai giới). Thân cao, quả tròn thuần chủng (%) là bao nhiêu?', ans: '21,16' },
+      { id: '3_7', q: 'Câu 7: Ngô 2n = 40. Tế bào sinh dưỡng thể tam bội có bao nhiêu NST?', ans: '60' },
+      { id: '3_8', q: 'Câu 8: Ngô 2n = 20. Tế bào sinh dưỡng thể tứ bội có bao nhiêu NST?', ans: '40' },
+      { id: '3_9', q: 'Câu 9: Trong ba người con có một người con biểu hiện tính trạng lặn. Số người con biểu hiện là?', ans: '1' },
+      { id: '3_10', q: 'Câu 10: Số nhận định đúng về phép lai hoa loa kèn (di truyền tế bào chất)?', ans: '2' },
+      { id: '3_11', q: 'Câu 11: Tổng sản lượng sữa của đàn 20 con tăng thêm bao nhiêu tấn mỗi chu kì?', ans: '48' }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"p1":{},"p2":{},"p3":{}}');
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateScore();
+    }
+
+    function updateScore() {
+      let ok = 0;
+      part1.forEach(q => { if (state.p1[q.id] === q.ans) ok++; });
+      part2.forEach(q => q.items.forEach(it => {
+        if (state.p2[q.id + '_' + it.k] === it.ans) ok++;
+      }));
+      part3.forEach(q => {
+        const val = (state.p3[q.id] || '').trim().replace('.', ',');
+        if (val === q.ans) ok++;
+      });
+      document.getElementById('scoreBadge').textContent = `Câu đúng: ${ok}`;
+    }
+
+    function render() {
+      const p1El = document.getElementById('p1');
+      p1El.innerHTML = part1.map(q => `
+        <div class="q-card">
+          <div class="q-title">${q.q}</div>
+          <div class="options">
+            ${q.opts.map((o, idx) => {
+              let cls = 'opt-btn';
+              if (state.p1[q.id] !== undefined) {
+                if (idx === q.ans) cls += ' correct';
+                else if (idx === state.p1[q.id]) cls += ' wrong';
+              }
+              return `<button class="${cls}" onclick="pickP1('${q.id}', ${idx})">${o}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const p2El = document.getElementById('p2');
+      p2El.innerHTML = part2.map(q => `
+        <div class="q-card">
+          <div class="q-title">${q.q}</div>
+          ${q.items.map(it => {
+            const key = q.id + '_' + it.k;
+            const picked = state.p2[key];
+            const tCls = picked !== undefined ? (it.ans === true ? 'correct' : (picked === true ? 'wrong' : '')) : '';
+            const fCls = picked !== undefined ? (it.ans === false ? 'correct' : (picked === false ? 'wrong' : '')) : '';
+            return `
+              <div class="tf-row">
+                <div class="tf-text">${it.t}</div>
+                <div class="tf-btns">
+                  <button class="tf-btn ${tCls}" onclick="pickP2('${key}', true)">Đúng</button>
+                  <button class="tf-btn ${fCls}" onclick="pickP2('${key}', false)">Sai</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+
+      const p3El = document.getElementById('p3');
+      p3El.innerHTML = part3.map(q => {
+        const val = state.p3[q.id] || '';
+        const norm = val.trim().replace('.', ',');
+        let fb = '';
+        if (val !== '') {
+          fb = norm === q.ans
+            ? `<div class="feedback ok">Chính xác!</div>`
+            : `<div class="feedback no">Chưa đúng (Đáp án: ${q.ans})</div>`;
+        }
+        return `
+          <div class="q-card">
+            <div class="q-title">${q.q}</div>
+            <div class="short-row">
+              <input class="short-input" id="in_${q.id}" value="${val}" placeholder="Nhập đáp án..." />
+              <button class="btn btn-primary" onclick="checkP3('${q.id}')">Kiểm tra</button>
+            </div>
+            ${fb}
+          </div>
+        `;
+      }).join('');
+
+      updateScore();
+    }
+
+    function pickP1(id, idx) { state.p1[id] = idx; save(); render(); }
+    function pickP2(key, val) { state.p2[key] = val; save(); render(); }
+    function checkP3(id) {
+      state.p3[id] = document.getElementById('in_' + id).value;
+      save(); render();
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function resetProgress() {
+      if (confirm('Bá tước có chắc muốn xóa toàn bộ tiến độ làm bài không?')) {
+        state = { p1: {}, p2: {}, p3: {} };
+        save(); render();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
